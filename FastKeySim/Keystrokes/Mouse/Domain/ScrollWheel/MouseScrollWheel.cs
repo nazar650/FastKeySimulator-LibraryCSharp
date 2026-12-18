@@ -10,6 +10,7 @@ namespace FastKeySimulator.Keystrokes.Mouse.Domain.ScrollWheel
     {
         [DllImport("user32.dll", SetLastError = true)]
         static extern uint SendInput(uint nInputs, [In] INPUT[] pInputs, int cbSize);
+        private static readonly int InputSize = Marshal.SizeOf<INPUT>();
         INPUT[] mouse = new INPUT[2];
         public MouseScrollWheel()
         {
@@ -31,7 +32,7 @@ namespace FastKeySimulator.Keystrokes.Mouse.Domain.ScrollWheel
                 int Temp = (int)Scroll;
                 Scroll -= Temp;
                 mouse[0].U.mi.mouseData = Temp;
-                SendInput(1, mouse, Marshal.SizeOf(typeof(INPUT)));
+                SendInput(1, mouse, InputSize);
                 await Task.Delay(1);
             }
         }

@@ -46,13 +46,10 @@ It uses the low-level SendInput API, which emulates physical key presses, mouse 
     <NoWarn>1701;1702;CA1416</NoWarn>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Content Include="FastKey.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="..\..\..\..\..\Загрузки\FastKey.png" Pack="true" PackagePath="\" />
-    <None Include="..\..\..\..\..\Загрузки\README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Content Include="FastKey.ico" />
+		<None Include="FastKey.png" Pack="true" PackagePath="\" />
+		<None Include="README.md" Pack="true" PackagePath="\" />
+	</ItemGroup>
 
 </Project>

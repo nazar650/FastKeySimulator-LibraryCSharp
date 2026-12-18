@@ -14,6 +14,7 @@ namespace FastKeySimulator.Keystrokes.Mouse.Domain.Motion
         private static extern uint SendInput(uint nInputs, [In] INPUT[] pInputs, int cbSize);
 
         INPUT[] mouse = new INPUT[2];
+        private static readonly int InputSize = Marshal.SizeOf<INPUT>();
         public CursorMotion()
         {
             mouse[0].type = 0;
@@ -40,7 +41,7 @@ namespace FastKeySimulator.Keystrokes.Mouse.Domain.Motion
                 stepY -= YTemp;
                 mouse[0].U.mi.dx = XTemp;
                 mouse[0].U.mi.dy = YTemp;
-                SendInput(1, mouse, Marshal.SizeOf(typeof(Input.INPUT)));
+                SendInput(1, mouse, InputSize);
                 await Task.Delay(timeDelay);
 
             }

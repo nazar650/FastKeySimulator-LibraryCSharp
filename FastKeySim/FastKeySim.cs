@@ -1,5 +1,6 @@
 ﻿using FastKeySimulator.Keystrokes.Keyboard.Domain.Click;
 using FastKeySimulator.Keystrokes.Mouse.Domain.Click;
+using FastKeySimulator.Keystrokes.Mouse.Domain.GetCursorPos;
 using FastKeySimulator.Keystrokes.Mouse.Domain.Motion;
 using FastKeySimulator.Keystrokes.Mouse.Domain.ScrollWheel;
 using FastKeySimulator.Keystrokes.Mouse.Domain.SetCursorPos;
@@ -15,6 +16,7 @@ namespace FastKeySimulator
         private CursorMotion mouseMotion = new CursorMotion();
         private MouseScrollWheel mouseScrollWheel = new MouseScrollWheel();
         private MouseSetCursorPos mouseSetCursorPos = new MouseSetCursorPos();
+        private MouseGetCursorPos mouseGetCursorPos = new MouseGetCursorPos();
         public async Task KeyBoardClick(int timeDelay, params ushort[] scanCode)
         {
 
@@ -43,7 +45,10 @@ namespace FastKeySimulator
         {
             mouseSetCursorPos.SetCursorPosition(x, y);
         }
-      
+        public (int X, int Y) MouseGetCursorPos()
+        {
+            return mouseGetCursorPos.GetCursorPosition();
+        }
         public async Task CursorMotion(int x, int y, int steps, int timeDelay)
         {
 
