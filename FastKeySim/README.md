@@ -1,4 +1,4 @@
-# FastKeySimulator V 1.2.3
+# FastKeySimulator V 1.2.4
 The **FastKeySimulator library** for C# allows programmatic control of the keyboard and mouse in Windows via the WinAPI. It uses the low-level **SendInput API**, which emulates physical key presses, mouse clicks, and cursor movements.
 Key Features
 
@@ -14,12 +14,14 @@ Key Features
 - **Left, Right, and Middle clicks**
 - **Left, Right, and Middle button hold**
 - **Scroll wheel support**
+- **Set cursor position**
 - **Move the cursor to absolute coordinates**
 - **Move the cursor by screen percentage**
 - **Smooth cursor movement**
+- **Get current cursor coordinates**
 ---
 ## Keyboard Simulation with FastKeySim
-The **FastKeySim** class allows you to easily simulate keyboard and mouse input in your C# applications. You can press single keys or key combinations with a single method call, without worrying about low-level WinAPI details.The **KeyboardClick()** method allows you to simulate pressing single keys or key combinations on the keyboard with just one call. It handles both the press and release events, so Windows sees it as a real key press.
+The **FastKeySim** class allows you to easily simulate keyboard and mouse input in your C# applications. You can press single keys or key combinations with a single method call, without worrying about low-level WinAPI details.The **KeyBoardClick()** method allows you to simulate pressing single keys or key combinations on the keyboard with just one call. It handles both the press and release events, so Windows sees it as a real key press.
 
 ### How to use **KeyBoardClick(int timeDelay,params ushort[] scanCode)**
 - **timeDelay** - Delay in milliseconds before releasing the key.
@@ -57,6 +59,8 @@ internal class Program
 - The **MouseSetCursorPos()** method allows you to instantly move the mouse cursor to any position on the screen using absolute coordinates or screen percentages.
 
 - The **CursorMotion()** method allows you to smoothly move the mouse cursor by a specified number of pixels.
+- 
+- The **GetCursorPos()** method allows you to retrieve the current mouse cursor coordinates on the screen.
 
 ### How to use **MouseClick(string name,bool Hold)**
 ```csharp
@@ -145,6 +149,20 @@ internal class Program
 
         //Moves 200px right, 100px down, in 20 steps, with 10ms delay.
         await fast.CursorMotion(200, 100, 20, 10);
+    }
+}
+```
+###  How to use **MouseGetCursorPos()**
+```csharp
+using FastKeySimulator;
+internal class Program
+{
+    private static void Main(string[] args)
+    {
+        FastKeySim fast=new FastKeySim();
+        // Get current cursor position
+        var cursorPos = fast.MouseGetCursorPos();
+        Console.WriteLine($"Cursor Position: ({cursorPos.X}, {cursorPos.Y})");
     }
 }
 ```
