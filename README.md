@@ -59,7 +59,7 @@ internal class Program
 - The **MouseSetCursorPos()** method allows you to instantly move the mouse cursor to any position on the screen using absolute coordinates or screen percentages.
 
 - The **CursorMotion()** method allows you to smoothly move the mouse cursor by a specified number of pixels.
-- 
+ 
 - The **GetCursorPos()** method allows you to retrieve the current mouse cursor coordinates on the screen.
 
 ### How to use **MouseClick(string name,bool Hold)**
