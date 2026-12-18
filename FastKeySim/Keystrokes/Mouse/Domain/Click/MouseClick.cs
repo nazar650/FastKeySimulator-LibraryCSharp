@@ -2,15 +2,16 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using static FastKeySimulator.Structure.Input.Input;
-
+using static FastKeySimulator.Mouse;
 namespace FastKeySimulator.Keystrokes.Mouse.Domain.Click
 {
     
     internal class MouseClick
     {
         [DllImport("user32.dll", SetLastError = true)]
-        static extern uint SendInput(uint nInputs, [In] INPUT[] pInputs, int cbSize);
-        private string? heldButton;
+        private static extern uint SendInput(uint nInputs, [In] INPUT[] pInputs, int cbSize);
+        private static readonly int InputSize = Marshal.SizeOf<INPUT>();
+        private uint? flagUpHeld;
         INPUT[] mouse = new INPUT[2];
         public MouseClick()
         {
@@ -19,62 +20,43 @@ namespace FastKeySimulator.Keystrokes.Mouse.Domain.Click
         }
         public void Click(string nameKey,bool Hold)
         {
-            mouse[0].U.mi.dwFlags = 0;
-            mouse[1].U.mi.dwFlags = 0;
-            if (nameKey == "left")
-            {
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_LEFTDOWN;
-                if (!Hold)
-                {
-                mouse[1].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_LEFTUP;
-
-                }
-            }
-            else if (nameKey == "right")
-            {
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_RIGHTDOWN;
-                if (!Hold)
-                {
-                    mouse[1].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_RIGHTUP;
-                }
-            }
-            else if (nameKey == "middle")
-            {
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_MIDDLEDOWN;
-                if (!Hold)
-                {
-                mouse[1].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_MIDDLEUP;
-                }
-            }
-            else
-            {
+            var(flagDown, flagUp) = GetMouseFlags(nameKey);
+            if(flagDown == 0)
                 return;
-            }
-            if(!Hold)
+            if (flagUpHeld.HasValue)
+                ClickRelease();
+            mouse[0].U.mi.dwFlags = flagDown;
+            if (!Hold)
             {
-                SendInput((uint)mouse.Length, mouse, Marshal.SizeOf(typeof(INPUT)));
+                mouse[1].U.mi.dwFlags = flagUp;
+                SendInput((uint)mouse.Length, mouse, InputSize);
             }
             else
             {
-                heldButton = nameKey;
-                SendInput(1, mouse, Marshal.SizeOf(typeof(INPUT)));
+                flagUpHeld = flagUp;
+                SendInput(1, mouse, InputSize);
             }
         }
         public void ClickRelease()
         {
-            if (heldButton == null)
+            if (flagUpHeld == null)
                 return;
 
-            if (heldButton == "left")
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_LEFTUP;
-            else if (heldButton == "right")
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_RIGHTUP;
-            else if (heldButton == "middle")
-                mouse[0].U.mi.dwFlags = DwFlagsMouse.MOUSEEVENTF_MIDDLEUP;
+            mouse[0].U.mi.dwFlags =flagUpHeld.Value;
 
-            SendInput(1, mouse, Marshal.SizeOf(typeof(INPUT)));
+            SendInput(1, mouse, InputSize);
 
-            heldButton = null;
+            flagUpHeld = null;
+        }
+        private static (uint flagDown, uint flagUp) GetMouseFlags(string nameKey)
+        {
+            return nameKey switch
+            {
+            Left => (DwFlagsMouse.MOUSEEVENTF_LEFTDOWN, DwFlagsMouse.MOUSEEVENTF_LEFTUP),
+            Right => (DwFlagsMouse.MOUSEEVENTF_RIGHTDOWN, DwFlagsMouse.MOUSEEVENTF_RIGHTUP),
+            Middle => (DwFlagsMouse.MOUSEEVENTF_MIDDLEDOWN, DwFlagsMouse.MOUSEEVENTF_MIDDLEUP),
+                _ => (0, 0)
+            };
         }
     }
 
